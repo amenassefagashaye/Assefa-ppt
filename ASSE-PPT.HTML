@@ -1,0 +1,3206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Assefa PPT</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Ethiopic&display=swap" rel="stylesheet">
+    <style>
+        /* Mobile First Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        :root {
+            /* Dark Blue/Black Theme */
+            --bg-primary: #0a0e17;
+            --bg-secondary: #121826;
+            --bg-card: #1a1f33;
+            --bg-card-light: #242a40;
+            --bg-input: #2a3149;
+            
+            /* Golden Accents */
+            --gold: #D4AF37;
+            --gold-light: #F4E4B3;
+            --gold-dark: #B8860B;
+            
+            /* Accent Colors */
+            --accent-red: #C41E3A;
+            --accent-green: #2E8B57;
+            --accent-blue: #1E3A8A;
+            --accent-purple: #6B21A8;
+            --accent-orange: #EA580C;
+            --accent-brown: #7C2D12;
+            
+            /* Text Colors */
+            --text-primary: #ffffff;
+            --text-secondary: #b8c2d9;
+            --text-muted: #8a95b3;
+            
+            /* Status Colors */
+            --positive: rgba(46, 139, 87, 0.3);
+            --positive-light: rgba(46, 139, 87, 0.1);
+            --positive-border: #2E8B57;
+            --neutral: rgba(234, 88, 12, 0.3);
+            --neutral-light: rgba(234, 88, 12, 0.1);
+            --neutral-border: #EA580C;
+            --negative: rgba(196, 30, 58, 0.3);
+            --negative-light: rgba(196, 30, 58, 0.1);
+            --negative-border: #C41E3A;
+            
+            /* Performance Colors */
+            --excellent: #10B981;
+            --good: #3B82F6;
+            --average: #F59E0B;
+            --poor: #EF4444;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            height: 100%;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-size: 14px;
+            padding-top: 50px;
+            padding-bottom: 60px;
+            text-align: center;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        /* Main Container - Auto Adjust Full Screen */
+        .container {
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+            max-width: 100vw;
+            overflow-x: hidden;
+        }
+        
+        /* Fixed Header - Clean Layout */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 23, 0.95);
+            padding: 10px 5px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            width: 100vw;
+        }
+        
+        /* Transparent Icon Buttons - Equal Width */
+        .header-icon-btn {
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        .header-icon-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .header-icon-btn.active {
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.15);
+        }
+        
+        .app-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin: 0;
+            text-align: center;
+            flex: 1;
+            font-family: 'Noto Serif Ethiopic', 'Times New Roman', serif;
+            padding: 0 5px;
+            word-break: break-word;
+        }
+        
+        .app-title.editable {
+            border: 1px dashed var(--gold);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        
+        /* Domain Dropdown - Full Width Grid */
+        .domain-dropdown {
+            position: fixed;
+            top: 50px;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 10px;
+            display: none;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            z-index: 999;
+            max-height: 300px;
+            overflow-y: auto;
+            width: 100vw;
+        }
+        
+        .domain-dropdown.active {
+            display: grid;
+        }
+        
+        .domain-dropdown-btn {
+            background: var(--bg-card-light);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            padding: 12px 5px;
+            font-size: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .domain-dropdown-btn i {
+            font-size: 1.1rem;
+            color: var(--gold);
+        }
+        
+        .domain-dropdown-btn:hover,
+        .domain-dropdown-btn.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--text-primary);
+            border-color: transparent;
+        }
+        
+        /* Domain Sections - Auto Adjust Full Screen */
+        .domain-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            width: 100vw;
+            margin: 0;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        
+        .domain-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .domain-header {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .domain-title {
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .domain-title.editable {
+            border: 1px dashed var(--gold);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        
+        .domain-score {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            background: var(--bg-input);
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+        
+        .section-title {
+            font-size: 1rem;
+            color: var(--gold);
+            margin: 15px 0 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            text-align: center;
+        }
+        
+        .section-title.editable {
+            border: 1px dashed var(--gold);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        
+        /* Activity Table with Serial Numbers - Full Width */
+        .activity-table-container {
+            overflow-x: auto;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: var(--bg-card);
+            width: 100%;
+        }
+        
+        .activity-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 100%;
+        }
+        
+        .activity-table th {
+            background: var(--bg-card-light);
+            padding: 12px 8px;
+            color: var(--gold);
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.85rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            white-space: nowrap;
+        }
+        
+        .activity-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.85rem;
+            vertical-align: top;
+            text-align: left;
+        }
+        
+        .activity-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .serial-number {
+            font-weight: bold;
+            color: var(--gold);
+            min-width: 30px;
+            text-align: center;
+            width: 40px;
+        }
+        
+        .activity-name {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            display: block;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .activity-name.editable {
+            border: 1px dashed var(--gold);
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        
+        .activity-standard {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            line-height: 1.4;
+            display: block;
+        }
+        
+        .activity-standard.editable {
+            border: 1px dashed var(--gold);
+            padding: 4px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+        
+        /* Score Selector */
+        .score-select {
+            width: 100%;
+            padding: 6px;
+            background: var(--bg-input);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            max-width: 80px;
+        }
+        
+        .score-select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        
+        .score-select.positive {
+            background: var(--positive);
+            border-color: var(--positive-border);
+        }
+        
+        .score-select.neutral {
+            background: var(--neutral);
+            border-color: var(--neutral-border);
+        }
+        
+        .score-select.negative {
+            background: var(--negative);
+            border-color: var(--negative-border);
+        }
+        
+        /* Diamond Navigation Section */
+        .diamond-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            width: 100vw;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        
+        .diamond-section.active {
+            display: block;
+        }
+        
+        .diamond-header {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--accent-purple);
+            text-align: center;
+            width: 100%;
+        }
+        
+        /* Plans & Performance Table - Full Width */
+        .plans-table-container {
+            overflow-x: auto;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: var(--bg-card);
+            width: 100%;
+        }
+        
+        .plans-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 100%;
+        }
+        
+        .plans-table th {
+            background: var(--bg-card-light);
+            padding: 12px 8px;
+            color: var(--gold);
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.85rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .plans-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.85rem;
+            vertical-align: top;
+            text-align: center;
+        }
+        
+        .plan-cell, .performance-cell, .activities-cell {
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .plan-cell.editable, .performance-cell.editable, .activities-cell.editable {
+            border: 1px dashed var(--gold);
+        }
+        
+        .plan-cell:hover, .performance-cell:hover, .activities-cell:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .plan-input, .performance-input, .activities-input {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--gold);
+            border-radius: 4px;
+            color: var(--text-primary);
+            padding: 6px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        
+        .plan-input:focus, .performance-input:focus, .activities-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+        }
+        
+        /* Analytics Section - Full Screen */
+        .analytics-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            width: 100vw;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        
+        .analytics-section.active {
+            display: block;
+        }
+        
+        .analytics-header {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--accent-blue);
+            text-align: center;
+            width: 100%;
+        }
+        
+        .score-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin: 10px 0;
+        }
+        
+        /* Summary Cards - Equal Width Grid */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+            width: 100%;
+        }
+        
+        .summary-card {
+            background: var(--bg-card);
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+            width: 100%;
+        }
+        
+        .summary-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--gold);
+            margin: 5px 0;
+        }
+        
+        .summary-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        /* NEW: Notes Section */
+        .notes-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid var(--accent-green);
+            text-align: center;
+            width: 100%;
+        }
+        
+        .notes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .notes-title {
+            font-size: 1rem;
+            color: var(--gold);
+        }
+        
+        .notes-date {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            background: var(--bg-input);
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+        
+        .notes-textarea {
+            width: 100%;
+            min-height: 200px;
+            background: var(--bg-input);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            color: var(--text-primary);
+            padding: 12px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            font-family: 'Times New Roman', Times, serif;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        
+        .notes-textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.1);
+        }
+        
+        .notes-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .notes-btn {
+            background: var(--bg-input);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        
+        .notes-btn:hover {
+            background: var(--gold);
+            color: var(--bg-primary);
+            border-color: var(--gold);
+        }
+        
+        .notes-btn.save {
+            background: linear-gradient(135deg, var(--accent-green), #1B5E3E);
+            color: white;
+        }
+        
+        .notes-btn.clear {
+            background: linear-gradient(135deg, var(--accent-red), #8B0000);
+            color: white;
+        }
+        
+        /* Fixed Footer Navigation - Equal Buttons */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 23, 0.95);
+            padding: 8px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            height: 60px;
+            width: 100vw;
+        }
+        
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 8px 5px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .nav-btn i {
+            font-size: 1rem;
+        }
+        
+        .nav-btn:hover,
+        .nav-btn.active {
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        /* Charts Container - Full Width */
+        .charts-container {
+            margin: 20px 0;
+            width: 100%;
+        }
+        
+        .chart-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            width: 100%;
+        }
+        
+        .chart-title {
+            font-size: 1rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 250px;
+            width: 100%;
+        }
+        
+        /* Time Filter Buttons - Equal Width */
+        .time-filter {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            padding: 8px 0;
+            width: 100%;
+            justify-content: space-between;
+        }
+        
+        .time-filter-btn {
+            background: var(--bg-input);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-secondary);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+        }
+        
+        .time-filter-btn:hover,
+        .time-filter-btn.active {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--text-primary);
+            border-color: transparent;
+        }
+        
+        /* Modal - Centered and Responsive */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 10px;
+        }
+        
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 95vw;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid var(--gold);
+        }
+        
+        .modal-title {
+            font-size: 1.1rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            max-width: 200px;
+        }
+        
+        .modal-btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--text-primary);
+        }
+        
+        .modal-btn-secondary {
+            background: var(--bg-input);
+            color: var(--text-secondary);
+        }
+        
+        /* Login - Full Screen */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 10px;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        .login-box {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 95vw;
+            width: 100%;
+            border: 1px solid var(--gold);
+        }
+        
+        .login-title {
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-family: 'Noto Serif Ethiopic', 'Times New Roman', serif;
+            text-align: center;
+        }
+        
+        .login-input {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            color: var(--text-primary);
+            padding: 15px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+        
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border: none;
+            color: var(--text-primary);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Edit Controls */
+        .edit-controls {
+            display: none;
+            margin-top: 8px;
+        }
+        
+        .edit-btn, .delete-btn {
+            background: var(--bg-input);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-secondary);
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            margin: 0 2px;
+        }
+        
+        .edit-btn:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            background: var(--accent-red);
+            color: white;
+        }
+        
+        /* Domain Details Section */
+        .domain-details {
+            background: var(--bg-card-light);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid var(--gold);
+            text-align: center;
+            width: 100%;
+        }
+        
+        .detail-section {
+            margin-bottom: 15px;
+        }
+        
+        .detail-label {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .detail-label.editable {
+            border: 1px dashed var(--gold);
+            padding: 2px 4px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        
+        .detail-content {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            text-align: center;
+        }
+        
+        .detail-content.editable {
+            border: 1px dashed var(--gold);
+            padding: 8px;
+            border-radius: 6px;
+            background: rgba(212, 175, 55, 0.05);
+        }
+        
+        /* Success/Failure Summary */
+        .summary-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 0 2px;
+        }
+        
+        .success-badge {
+            background: var(--positive);
+            color: #10B981;
+            border: 1px solid var(--positive-border);
+        }
+        
+        .failure-badge {
+            background: var(--negative);
+            color: #EF4444;
+            border: 1px solid var(--negative-border);
+        }
+        
+        .neutral-badge {
+            background: var(--neutral);
+            color: #F59E0B;
+            border: 1px solid var(--neutral-border);
+        }
+        
+        /* Responsive Design */
+        @media (min-width: 768px) {
+            body {
+                font-size: 15px;
+            }
+            
+            .domain-dropdown {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .summary-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-nav {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .time-filter {
+                justify-content: center;
+            }
+            
+            .chart-wrapper {
+                height: 300px;
+            }
+            
+            .notes-textarea {
+                min-height: 250px;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .chart-wrapper {
+                height: 350px;
+            }
+            
+            .notes-textarea {
+                min-height: 300px;
+            }
+            
+            .domain-dropdown {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+        
+        /* Utility */
+        .d-none { display: none !important; }
+        .text-left { text-align: left; }
+        .text-center { text-align: center; }
+        .mb-sm { margin-bottom: 10px; }
+        .mb-md { margin-bottom: 15px; }
+        .mt-sm { margin-top: 10px; }
+        .mt-md { margin-top: 15px; }
+        
+        /* Edit Mode Styles */
+        .editable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .editable:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .editable-input {
+            width: 100%;
+            background: var(--bg-input);
+            border: 2px solid var(--gold);
+            border-radius: 6px;
+            color: var(--text-primary);
+            padding: 8px;
+            font-size: inherit;
+            font-family: inherit;
+            text-align: center;
+            box-sizing: border-box;
+        }
+        
+        .editable-textarea {
+            width: 100%;
+            background: var(--bg-input);
+            border: 2px solid var(--gold);
+            border-radius: 6px;
+            color: var(--text-primary);
+            padding: 8px;
+            font-size: inherit;
+            font-family: inherit;
+            min-height: 100px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        
+        /* Performance Visualization */
+        .performance-visualization {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            width: 100%;
+        }
+        
+        .viz-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .viz-item {
+            background: var(--bg-card-light);
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        .viz-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+        
+        .viz-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--gold);
+        }
+        
+        .viz-progress {
+            height: 8px;
+            background: var(--bg-input);
+            border-radius: 4px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        
+        .viz-progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+        }
+    </style>
+</head>
+<body>
+    <!-- Password Protection -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <i class="fas fa-lock" style="font-size: 3rem; color: var(--gold);"></i>
+            </div>
+            <h2 class="login-title">Assefa PPT</h2>
+            <input type="password" class="login-input" id="passwordInput" placeholder="Enter password" autocomplete="off">
+            <button class="login-btn" id="loginBtn">Enter System</button>
+            <div class="login-error" id="loginError" style="color: var(--accent-red); margin-top: 10px; display: none;">
+                Incorrect password. Please try again.
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main App -->
+    <div id="appContent" class="d-none">
+        <!-- Fixed Header -->
+        <header>
+            <button class="header-icon-btn" id="domainMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <h1 class="app-title" id="appTitle" data-editable="true">Assefa PPT</h1>
+            
+            <button class="header-icon-btn" id="editModeToggle">
+                <i class="fas fa-edit"></i>
+            </button>
+        </header>
+        
+        <!-- Domain Dropdown Menu -->
+        <div class="domain-dropdown" id="domainDropdown">
+            <!-- Domains will be added by JavaScript -->
+        </div>
+        
+        <!-- Main Content -->
+        <main class="container">
+            <!-- Diamond Tools Section -->
+            <section class="diamond-section" id="diamondSection">
+                <div class="diamond-header">
+                    <h2 class="domain-title" data-editable="true">
+                        <i class="fas fa-gem"></i> 
+                        Plans & Performance Tracking
+                    </h2>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;" data-editable="true">
+                        Track your plans, performance, and activities across all domains
+                    </p>
+                </div>
+                
+                <!-- Plans Table -->
+                <div class="plans-table-container">
+                    <table class="plans-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 25%;" data-editable="true">Plan</th>
+                                <th style="width: 25%;" data-editable="true">Performance</th>
+                                <th style="width: 20%;" data-editable="true">Activities</th>
+                                <th style="width: 15%;" data-editable="true">Status</th>
+                                <th style="width: 15%;" data-editable="true">Progress</th>
+                            </tr>
+                        </thead>
+                        <tbody id="plansTableBody">
+                            <!-- Plans will be added by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Single Integrated Plan Generation Button -->
+                <div style="text-align: center; margin: 20px 0;">
+                    <button class="nav-btn" id="generatePlanBtn" style="background: linear-gradient(135deg, var(--accent-green), #1B5E3E); color: white; padding: 12px; border: none; width: 100%; max-width: 300px;">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Generate Daily Plan</span>
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Domain Sections -->
+            <div id="domainSections">
+                <!-- Domain sections will be added by JavaScript -->
+            </div>
+            
+            <!-- Analytics Section -->
+            <section class="analytics-section" id="analyticsSection">
+                <div class="analytics-header">
+                    <h2 class="domain-title" data-editable="true">
+                        <i class="fas fa-chart-line"></i> 
+                        Performance Analytics
+                    </h2>
+                    <div class="score-display" id="overallScoreDisplay">0.17</div>
+                    <div style="color: var(--text-secondary); font-size: 0.9rem;" data-editable="true">
+                        Overall Performance Score
+                    </div>
+                </div>
+                
+                <!-- Performance Visualization -->
+                <div class="performance-visualization">
+                    <h3 class="chart-title" data-editable="true">Domain Performance Overview</h3>
+                    <div class="viz-grid" id="performanceViz">
+                        <!-- Visualization will be added by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Time Filter -->
+                <div class="time-filter">
+                    <button class="time-filter-btn active" data-period="daily" data-editable="true">Daily</button>
+                    <button class="time-filter-btn" data-period="weekly" data-editable="true">Weekly</button>
+                    <button class="time-filter-btn" data-period="monthly" data-editable="true">Monthly</button>
+                    <button class="time-filter-btn" data-period="yearly" data-editable="true">Yearly</button>
+                </div>
+                
+                <!-- Charts Container -->
+                <div class="charts-container">
+                    <!-- Daily Performance Chart -->
+                    <div class="chart-card" id="dailyChartCard">
+                        <h3 class="chart-title" data-editable="true">Daily Performance Analysis</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="dailyChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Weekly Performance Chart -->
+                    <div class="chart-card" id="weeklyChartCard">
+                        <h3 class="chart-title" data-editable="true">Weekly Performance Trends</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Monthly Performance Chart -->
+                    <div class="chart-card" id="monthlyChartCard">
+                        <h3 class="chart-title" data-editable="true">Monthly Performance Overview</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Yearly Performance Chart -->
+                    <div class="chart-card" id="yearlyChartCard">
+                        <h3 class="chart-title" data-editable="true">Yearly Performance Comparison</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="yearlyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Summary Grid -->
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-label" data-editable="true">Today's Score</div>
+                        <div class="summary-value" id="todayScore">0.17</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label" data-editable="true">Week Average</div>
+                        <div class="summary-value" id="weekAverage">0.22</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label" data-editable="true">Best Domain</div>
+                        <div class="summary-value" id="bestDomain">Wisdom</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label" data-editable="true">Needs Work</div>
+                        <div class="summary-value" id="improvementDomain">Leadership</div>
+                    </div>
+                </div>
+                
+                <!-- NEW: Notes Section -->
+                <div class="notes-section">
+                    <div class="notes-header">
+                        <h3 class="notes-title" data-editable="true">
+                            <i class="fas fa-book"></i> Daily Notes & Diary
+                        </h3>
+                        <div class="notes-date" id="notesDate">
+                            <!-- Date will be set by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <textarea class="notes-textarea" id="dailyNotes" 
+                              placeholder="Write your daily reflections, ideas, plans, and thoughts here... 
+                            
+Tips for effective journaling:
+• Start with gratitude
+• Review today's achievements
+• Note areas for improvement
+• Plan for tomorrow
+• Record important insights
+                            
+This note will be automatically saved as you type."></textarea>
+                    
+                    <div class="notes-actions">
+                        <button class="notes-btn save" id="saveNotesBtn">
+                            <i class="fas fa-save"></i> Save Notes
+                        </button>
+                        <button class="notes-btn clear" id="clearNotesBtn">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                        <button class="notes-btn" id="exportNotesBtn">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Data Generation -->
+                <div style="text-align: center; margin: 30px 0;">
+                    <button class="nav-btn" id="generateDataBtn" style="background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple)); color: white; padding: 12px; border: none; width: 100%; max-width: 300px;">
+                        <i class="fas fa-database"></i>
+                        <span>Generate Domain Data Report</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Fixed Footer Navigation -->
+        <nav class="footer-nav">
+            <button class="nav-btn active" data-section="tracker">
+                <i class="fas fa-tasks"></i>
+                <span data-editable="true">Tracker</span>
+            </button>
+            <button class="nav-btn" data-section="analytics">
+                <i class="fas fa-chart-bar"></i>
+                <span data-editable="true">Analytics</span>
+            </button>
+            <button class="nav-btn" data-section="diamond">
+                <i class="fas fa-gem"></i>
+                <span data-editable="true">Plans</span>
+            </button>
+            <button class="nav-btn" id="summaryBtn">
+                <i class="fas fa-file-alt"></i>
+                <span data-editable="true">Summary</span>
+            </button>
+        </nav>
+        
+        <!-- Edit Modal -->
+        <div class="modal-overlay" id="editModal">
+            <div class="modal-content">
+                <h3 class="modal-title" id="modalTitle">Edit Activity</h3>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; color: var(--text-secondary); margin-bottom: 8px;">Activity Name</label>
+                    <input type="text" class="login-input" id="editActivityName" placeholder="Enter activity name">
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; color: var(--text-secondary); margin-bottom: 8px;">Standard</label>
+                    <textarea class="login-input" id="editActivityStandard" placeholder="Enter activity standard" rows="3"></textarea>
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-btn modal-btn-secondary" id="cancelEdit">Cancel</button>
+                    <button class="modal-btn modal-btn-primary" id="saveEdit">Save</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Plan Generation Modal -->
+        <div class="modal-overlay" id="planModal">
+            <div class="modal-content">
+                <h3 class="modal-title">Daily Plan</h3>
+                <div id="planContent" style="text-align: left; color: var(--text-primary);">
+                    <!-- Plan content will be inserted here -->
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-btn modal-btn-secondary" id="closePlan">Close</button>
+                    <button class="modal-btn modal-btn-primary" id="printPlan">Print</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Report Modal -->
+        <div class="modal-overlay" id="dataModal">
+            <div class="modal-content">
+                <h3 class="modal-title">Domain Data Report</h3>
+                <div id="dataContent" style="text-align: left; color: var(--text-primary); font-size: 0.9rem;">
+                    <!-- Data content will be inserted here -->
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-btn modal-btn-secondary" id="closeData">Close</button>
+                    <button class="modal-btn modal-btn-primary" id="saveReport">Save Report</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Summary Report Modal -->
+        <div class="modal-overlay" id="summaryModal">
+            <div class="modal-content">
+                <h3 class="modal-title">Performance Summary Report</h3>
+                <div id="summaryContent" style="color: var(--text-primary); font-size: 0.9rem;">
+                    <!-- Summary content will be inserted here -->
+                </div>
+                <div class="modal-buttons">
+                    <button class="modal-btn modal-btn-secondary" id="closeSummary">Close</button>
+                    <button class="modal-btn modal-btn-primary" id="printSummary">Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password protection
+        const PASSWORD = "maki2123";
+        let isAuthenticated = false;
+        
+        // Initialize data structure
+        let trackingData = {
+            domains: {},
+            dailyScores: {},
+            weeklyAverages: {},
+            monthlyAverages: {},
+            yearlyData: {},
+            lastActivityDate: null,
+            plans: [],
+            activities: {},
+            notes: {}
+        };
+        
+        // Domain definitions with EXTREMELY detailed information
+        let domains = [
+            {
+                id: "religious",
+                name: "Religious & Health",
+                shortName: "Religious",
+                icon: "fas fa-heartbeat",
+                color: "#C41E3A",
+                score: 0.00,
+                description: "Holistic integration of spiritual practices with physical health optimization for complete mind-body-soul alignment.",
+                corePrinciples: "1. Spiritual Discipline 2. Physical Vitality 3. Mental Clarity 4. Emotional Balance 5. Community Connection",
+                detailedStrategy: "Morning Spiritual Routine (05:30-06:30): 30 minutes prayer + 15 minutes meditation + 5 minutes gratitude journaling\nPhysical Health Protocol (06:30-07:30): 45 minutes exercise + 10 minutes stretching\nNutritional Excellence: Plant-based nutrition with intermittent fasting (16:8)\nEvening Spiritual Practice (21:00-21:30): Reflection + Evening prayers + Planning",
+                influencePath: "Foundation → Personal Sanctity → Community Leadership → Spiritual Mentorship → Organizational Influence → Societal Transformation",
+                quarterlyMilestones: "Q1: Establish daily routine, Q2: Master meditation, Q3: Lead study group, Q4: Create wellness program",
+                keyMetrics: ["Prayer consistency", "Exercise frequency", "Sleep quality", "Nutrition adherence", "Community participation"],
+                activities: {
+                    daily: [
+                        { 
+                            id: "morning_prayer", 
+                            name: "Comprehensive Morning Spiritual Practice", 
+                            standard: "30 minutes uninterrupted prayer + 15 minutes scripture study + 10 minutes meditation"
+                        },
+                        { 
+                            id: "structured_exercise", 
+                            name: "Advanced Physical Training Session", 
+                            standard: "45 minutes split: 20 min cardio + 15 min strength + 10 min flexibility"
+                        },
+                        { 
+                            id: "nutritional_excellence", 
+                            name: "Precision Nutrition Implementation", 
+                            standard: "3 balanced meals: Breakfast (07:30), Lunch (13:00), Dinner (19:00)"
+                        }
+                    ],
+                    weekly: [
+                        { 
+                            id: "community_engagement", 
+                            name: "Strategic Community Participation", 
+                            standard: "Attend 2 religious services + 1 study group. Lead one discussion"
+                        }
+                    ]
+                }
+            },
+            {
+                id: "wisdom",
+                name: "Wisdom / Clinical / ICT / MPH",
+                shortName: "Wisdom",
+                icon: "fas fa-brain",
+                color: "#1E3A8A",
+                score: 1.00,
+                description: "Comprehensive mastery of technical expertise, clinical knowledge, and information technology.",
+                corePrinciples: "1. Technical Excellence 2. Clinical Acumen 3. Digital Innovation 4. Research Rigor 5. Ethical Practice",
+                detailedStrategy: "Daily Technical Immersion (09:00-11:00): 2 hours focused programming/clinical reading\nWeekly Research Deep Dive: Analyze 3 research papers + Write literature review\nMonthly Project Development: Build one functional application\nQuarterly Certification: Complete one professional certification",
+                influencePath: "Technical Proficiency → Clinical Expertise → Research Leadership → Policy Influence → Industry Standard Setting → Global Health Impact",
+                quarterlyMilestones: "Q1: Master Python, Q2: Epidemiology course, Q3: Publish paper, Q4: Lead protocol development",
+                keyMetrics: ["Technical skills", "Research papers", "Projects completed", "Certifications", "Clinical cases"],
+                activities: {
+                    daily: [
+                        { 
+                            id: "technical_reading", 
+                            name: "Advanced Technical & Clinical Literature Review", 
+                            standard: "Read 2 research papers + 1 technical article. Create detailed summaries"
+                        },
+                        { 
+                            id: "programming_practice", 
+                            name: "Structured Programming & Algorithm Development", 
+                            standard: "2 hours coding: Python, algorithms, data analysis"
+                        }
+                    ],
+                    weekly: [
+                        { 
+                            id: "research_project", 
+                            name: "Comprehensive Research Project Development", 
+                            standard: "Work on research: literature review, data collection, analysis"
+                        }
+                    ]
+                }
+            },
+            {
+                id: "financial",
+                name: "Financial Freedom",
+                shortName: "Financial",
+                icon: "fas fa-chart-line",
+                color: "#2E8B57",
+                score: 0.50,
+                description: "Strategic wealth accumulation and financial independence through systematic investment.",
+                corePrinciples: "1. Income Diversification 2. Expense Optimization 3. Investment Intelligence 4. Debt Management 5. Tax Efficiency",
+                detailedStrategy: "Daily Financial Discipline (07:00-07:30): Track expenses + Review portfolio + Study one concept\nWeekly Income Stream Development: Research 3 opportunities + Develop one stream\nMonthly Financial Analysis: Net worth calculation + Investment performance\nQuarterly Review: Tax optimization + Investment rebalancing",
+                influencePath: "Financial Literacy → Wealth Accumulation → Investment Leadership → Financial Education → Economic Influence → Philanthropic Impact",
+                quarterlyMilestones: "Q1: Emergency fund, Q2: Passive income, Q3: Portfolio optimization, Q4: Net worth target",
+                keyMetrics: ["Net worth growth", "Passive income", "Investment returns", "Savings rate", "Debt reduction"],
+                activities: {
+                    daily: [
+                        { 
+                            id: "expense_analysis", 
+                            name: "Micro-Level Expense Tracking & Analysis", 
+                            standard: "Record every expense with category, purpose, and analysis"
+                        },
+                        { 
+                            id: "investment_education", 
+                            name: "Advanced Investment Strategy Study", 
+                            standard: "60 minutes study: 30 min stocks + 15 min real estate + 15 min alternatives"
+                        }
+                    ],
+                    weekly: [
+                        { 
+                            id: "portfolio_review", 
+                            name: "Comprehensive Investment Portfolio Analysis", 
+                            standard: "Review all investments: performance, allocation, risk, rebalancing"
+                        }
+                    ]
+                }
+            },
+            {
+                id: "communication",
+                name: "Communication & English",
+                shortName: "Communication",
+                icon: "fas fa-comments",
+                color: "#6B21A8",
+                score: 0.25,
+                description: "Mastery of professional English communication, public speaking, and persuasive writing.",
+                corePrinciples: "1. Language Proficiency 2. Presentation Excellence 3. Writing Mastery 4. Listening Skills 5. Cultural Intelligence",
+                detailedStrategy: "Daily Language Immersion (14:00-15:00): Vocabulary + Speaking practice + Native content\nWeekly Communication Development: Record speech + Write documents + Practice sounds\nMonthly Presentation Mastery: Develop and practice presentation + Get feedback\nQuarterly Assessment: Proficiency test + Identify weak areas + Adjust strategy",
+                influencePath: "Language Foundation → Communication Competence → Professional Influence → Cross-Cultural Leadership → Global Network Building → International Impact",
+                quarterlyMilestones: "Q1: B2 proficiency, Q2: Presentations, Q3: Publish work, Q4: Lead international meetings",
+                keyMetrics: ["Vocabulary growth", "Speaking fluency", "Writing quality", "Pronunciation", "Listening comprehension"],
+                activities: {
+                    daily: [
+                        { 
+                            id: "vocabulary_development", 
+                            name: "Advanced Vocabulary Expansion Program", 
+                            standard: "Learn 15 new advanced words + Use in communication"
+                        },
+                        { 
+                            id: "speaking_practice", 
+                            name: "Structured Speaking Fluency Training", 
+                            standard: "30 minutes recorded speaking: prepared + impromptu + pronunciation"
+                        }
+                    ],
+                    weekly: [
+                        { 
+                            id: "presentation_development", 
+                            name: "Professional Presentation Creation & Practice", 
+                            standard: "Create 10-minute presentation + Slides + Speaking notes"
+                        }
+                    ]
+                }
+            },
+            {
+                id: "leadership",
+                name: "Leadership Development",
+                shortName: "Leadership",
+                icon: "fas fa-users",
+                color: "#EA580C",
+                score: -0.25,
+                description: "Development of transformative leadership capabilities and strategic decision-making.",
+                corePrinciples: "1. Visionary Thinking 2. Strategic Execution 3. Team Empowerment 4. Emotional Intelligence 5. Ethical Leadership",
+                detailedStrategy: "Daily Leadership Practice (17:00-18:00): Identify/solve problem + Mentor + Study principles\nWeekly Team Development: Lead group + Resolve conflict + Build cohesion\nMonthly Strategic Planning: Develop strategy + Set objectives + Measure progress\nQuarterly Assessment: 360 feedback + Skill evaluation + Development planning",
+                influencePath: "Self-Leadership → Team Leadership → Organizational Leadership → Industry Leadership → Community Leadership → Societal Leadership",
+                quarterlyMilestones: "Q1: Self-leadership, Q2: Lead project, Q3: Mentor, Q4: Influence strategy",
+                keyMetrics: ["Projects led", "Team satisfaction", "Decision quality", "Conflict resolution", "Mentorship impact"],
+                activities: {
+                    daily: [
+                        { 
+                            id: "initiative_taking", 
+                            name: "Proactive Problem Identification & Solution Implementation", 
+                            standard: "Identify organizational problem + Analyze + Develop solution + Implement"
+                        },
+                        { 
+                            id: "strategic_encouragement", 
+                            name: "Targeted Team Motivation & Development", 
+                            standard: "Provide specific encouragement to 3 team members + Identify strengths"
+                        }
+                    ],
+                    weekly: [
+                        { 
+                            id: "team_leadership", 
+                            name: "Strategic Team Leadership & Development", 
+                            standard: "Lead team meeting + Facilitate discussion + Assign action items"
+                        }
+                    ]
+                }
+            },
+            {
+                id: "social",
+                name: "Social Media & Digital",
+                shortName: "Social",
+                icon: "fas fa-hashtag",
+                color: "#7C2D12",
+                score: 0.17,
+                description: "Strategic development of digital presence, content creation, and audience engagement.",
+                corePrinciples: "1. Content Excellence 2. Audience Engagement 3. Platform Mastery 4. Analytics Intelligence 5. Brand Consistency",
+                detailedStrategy: "Daily Digital Presence (18:00-19:00): Create content + Engage audience + Analyze metrics\nWeekly Content Strategy: Plan calendar + Create premium content + Analyze competitors\nMonthly Platform Optimization: Optimize profiles + Test features + Develop collaboration\nQuarterly Digital Audit: Analyze metrics + Assess performance + Adjust strategy",
+                influencePath: "Content Creation → Audience Building → Community Leadership → Platform Influence → Monetization Strategy → Industry Authority",
+                quarterlyMilestones: "Q1: Content pillars, Q2: Engaged audience, Q3: Premium content, Q4: Monetize presence",
+                keyMetrics: ["Audience growth", "Engagement rate", "Content quality", "Platform reach", "Conversion rate"],
+                activities: {
+                    daily: [
+                        { 
+                            id: "content_creation", 
+                            name: "Strategic Value-Driven Content Creation", 
+                            standard: "Create and publish high-value content aligned with brand strategy"
+                        },
+                        { 
+                            id: "audience_engagement", 
+                            name: "Comprehensive Audience Interaction & Community Building", 
+                            standard: "Respond to comments + Initiate conversations + Provide value"
+                        }
+                    ],
+                    weekly: [
+                        { 
+                            id: "content_strategy", 
+                            name: "Comprehensive Content Strategy Development", 
+                            standard: "Plan content calendar + Research trending topics + Align with goals"
+                        }
+                    ]
+                }
+            }
+        ];
+        
+        // Default plans
+        let defaultPlans = [
+            {
+                id: "plan1",
+                domain: "religious",
+                plan: "Complete comprehensive daily religious & health optimization routine",
+                performance: "All morning spiritual practices completed, 45 min exercise done, nutrition targets met",
+                activities: "Prayer, meditation, exercise, nutrition tracking, evening reflection",
+                status: "Completed",
+                progress: "100%"
+            },
+            {
+                id: "plan2",
+                domain: "wisdom",
+                plan: "Advanced technical study and clinical knowledge development session",
+                performance: "2 hours programming completed, research papers analyzed, case study documented",
+                activities: "Technical reading, programming practice, clinical analysis, system design",
+                status: "In Progress",
+                progress: "85%"
+            },
+            {
+                id: "plan3",
+                domain: "financial",
+                plan: "Strategic wealth accumulation and income stream development work",
+                performance: "Expense analysis complete, investment research done, income stream developed",
+                activities: "Expense tracking, investment study, income research, financial modeling",
+                status: "Good Progress",
+                progress: "75%"
+            },
+            {
+                id: "plan4",
+                domain: "communication",
+                plan: "Professional English proficiency and communication skills enhancement",
+                performance: "Vocabulary expanded, speaking practice completed, writing sample created",
+                activities: "Vocabulary building, speaking practice, native immersion, writing practice",
+                status: "Good Progress",
+                progress: "80%"
+            },
+            {
+                id: "plan5",
+                domain: "leadership",
+                plan: "Transformative leadership development and team influence building",
+                performance: "Problem identified/solved, team encouraged, decision framework applied",
+                activities: "Initiative taking, strategic encouragement, decision analysis, vision casting",
+                status: "Needs Attention",
+                progress: "60%"
+            },
+            {
+                id: "plan6",
+                domain: "social",
+                plan: "Digital presence optimization and content strategy implementation",
+                performance: "Content created and published, audience engaged, metrics analyzed",
+                activities: "Content creation, audience engagement, performance analysis, competitor study",
+                status: "In Progress",
+                progress: "70%"
+            }
+        ];
+        
+        // Chart instances
+        let dailyChart, weeklyChart, monthlyChart, yearlyChart;
+        let currentTimePeriod = 'daily';
+        
+        // State variables
+        let isEditMode = false;
+        let currentEditActivity = null;
+        let currentEditDomain = null;
+        let currentEditFrequency = null;
+        let currentEditActivityIndex = null;
+        let currentlyEditingElement = null;
+        let originalContent = null;
+        let notesSaveTimeout = null;
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeLogin();
+        });
+        
+        function initializeLogin() {
+            const loginBtn = document.getElementById('loginBtn');
+            const passwordInput = document.getElementById('passwordInput');
+            const loginError = document.getElementById('loginError');
+            
+            passwordInput.focus();
+            
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') loginBtn.click();
+            });
+            
+            loginBtn.addEventListener('click', function() {
+                const enteredPassword = passwordInput.value;
+                
+                if (enteredPassword === PASSWORD) {
+                    isAuthenticated = true;
+                    document.getElementById('loginOverlay').style.display = 'none';
+                    document.getElementById('appContent').classList.remove('d-none');
+                    initializeApp();
+                } else {
+                    loginError.style.display = 'block';
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                    
+                    passwordInput.style.animation = 'none';
+                    setTimeout(() => {
+                        passwordInput.style.animation = 'shake 0.5s ease-in-out';
+                    }, 10);
+                }
+            });
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                    20%, 40%, 60%, 80% { transform: translateX(5px); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        function initializeApp() {
+            loadData();
+            createDomainDropdown();
+            createDomainSections();
+            initializePlans();
+            setupEventListeners();
+            initializeCharts();
+            updateAnalytics();
+            initializeNotes();
+            updatePerformanceVisualization();
+            
+            // Activate first domain by default
+            setTimeout(() => {
+                if (domains.length > 0) {
+                    showDomainSection(domains[0].id);
+                }
+            }, 100);
+        }
+        
+        function loadData() {
+            const savedData = localStorage.getItem('assefaPPTData');
+            if (savedData) {
+                trackingData = JSON.parse(savedData);
+            }
+            
+            const savedDomains = localStorage.getItem('assefaPPTDomains');
+            if (savedDomains) {
+                const loadedDomains = JSON.parse(savedDomains);
+                loadedDomains.forEach((loadedDomain, index) => {
+                    if (domains[index]) {
+                        domains[index].score = loadedDomain.score || domains[index].score;
+                        domains[index] = { ...domains[index], ...loadedDomain };
+                    }
+                });
+            }
+            
+            const savedPlans = localStorage.getItem('assefaPPTPlans');
+            if (savedPlans) {
+                trackingData.plans = JSON.parse(savedPlans);
+            }
+            
+            const savedAppTitle = localStorage.getItem('assefaPPTAppTitle');
+            if (savedAppTitle) {
+                document.getElementById('appTitle').textContent = savedAppTitle;
+            }
+            
+            const savedNotes = localStorage.getItem('assefaPPTNotes');
+            if (savedNotes) {
+                trackingData.notes = JSON.parse(savedNotes);
+            }
+        }
+        
+        function saveData() {
+            localStorage.setItem('assefaPPTData', JSON.stringify(trackingData));
+            localStorage.setItem('assefaPPTDomains', JSON.stringify(domains));
+            localStorage.setItem('assefaPPTPlans', JSON.stringify(trackingData.plans));
+            localStorage.setItem('assefaPPTAppTitle', document.getElementById('appTitle').textContent);
+            localStorage.setItem('assefaPPTNotes', JSON.stringify(trackingData.notes));
+        }
+        
+        function createDomainDropdown() {
+            const dropdown = document.getElementById('domainDropdown');
+            dropdown.innerHTML = '';
+            
+            const analyticsBtn = document.createElement('button');
+            analyticsBtn.className = 'domain-dropdown-btn';
+            analyticsBtn.innerHTML = '<i class="fas fa-chart-line"></i><span data-editable="true">Analytics</span>';
+            analyticsBtn.onclick = () => {
+                showAnalyticsSection();
+                document.getElementById('domainDropdown').classList.remove('active');
+            };
+            dropdown.appendChild(analyticsBtn);
+            
+            domains.forEach(domain => {
+                const btn = document.createElement('button');
+                btn.className = 'domain-dropdown-btn';
+                btn.innerHTML = `<i class="${domain.icon}"></i><span data-editable="true">${domain.shortName}</span>`;
+                btn.onclick = () => {
+                    showDomainSection(domain.id);
+                    document.getElementById('domainDropdown').classList.remove('active');
+                };
+                dropdown.appendChild(btn);
+            });
+        }
+        
+        function createDomainSections() {
+            const domainSections = document.getElementById('domainSections');
+            domainSections.innerHTML = '';
+            
+            domains.forEach(domain => {
+                const section = document.createElement('section');
+                section.className = 'domain-section';
+                section.id = `${domain.id}Section`;
+                
+                section.innerHTML = `
+                    <div class="domain-header">
+                        <h2 class="domain-title" data-editable="true" data-domain="${domain.id}" data-field="name">
+                            <i class="${domain.icon}"></i> 
+                            ${domain.name}
+                            <span class="domain-score">Score: ${domain.score}</span>
+                        </h2>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 8px;" 
+                           data-editable="true" data-domain="${domain.id}" data-field="description">
+                            ${domain.description}
+                        </p>
+                    </div>
+                    
+                    <div class="domain-details">
+                        <div class="detail-section">
+                            <span class="detail-label" data-editable="true" data-domain="${domain.id}" data-field="corePrinciplesLabel">Core Principles:</span>
+                            <div class="detail-content" data-editable="true" data-domain="${domain.id}" data-field="corePrinciples">${domain.corePrinciples}</div>
+                        </div>
+                        <div class="detail-section">
+                            <span class="detail-label" data-editable="true" data-domain="${domain.id}" data-field="detailedStrategyLabel">Detailed Strategy:</span>
+                            <div class="detail-content" data-editable="true" data-domain="${domain.id}" data-field="detailedStrategy" style="white-space: pre-line; text-align: left;">${domain.detailedStrategy}</div>
+                        </div>
+                        <div class="detail-section">
+                            <span class="detail-label" data-editable="true" data-domain="${domain.id}" data-field="influencePathLabel">Path to Influence:</span>
+                            <div class="detail-content" data-editable="true" data-domain="${domain.id}" data-field="influencePath">${domain.influencePath}</div>
+                        </div>
+                        <div class="detail-section">
+                            <span class="detail-label" data-editable="true" data-domain="${domain.id}" data-field="quarterlyMilestonesLabel">Quarterly Milestones:</span>
+                            <div class="detail-content" data-editable="true" data-domain="${domain.id}" data-field="quarterlyMilestones">${domain.quarterlyMilestones}</div>
+                        </div>
+                        <div class="detail-section">
+                            <span class="detail-label" data-editable="true" data-domain="${domain.id}" data-field="keyMetricsLabel">Key Metrics:</span>
+                            <div class="detail-content" data-editable="true" data-domain="${domain.id}" data-field="keyMetrics">${domain.keyMetrics.join(', ')}</div>
+                        </div>
+                    </div>
+                `;
+                
+                const frequencies = ['daily', 'weekly'];
+                
+                frequencies.forEach(freq => {
+                    if (domain.activities[freq] && domain.activities[freq].length > 0) {
+                        const freqTitle = freq === 'daily' ? 'Daily Activities' : 'Weekly Activities';
+                        section.innerHTML += `<h3 class="section-title" data-editable="true">${freqTitle}</h3>`;
+                        section.innerHTML += '<div class="activity-table-container">';
+                        section.innerHTML += createActivityTable(domain.id, freq, domain.activities[freq]);
+                        section.innerHTML += '</div>';
+                    }
+                });
+                
+                domainSections.appendChild(section);
+            });
+        }
+        
+        function createActivityTable(domainId, frequency, activities) {
+            let tableHTML = `<table class="activity-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;" data-editable="true">#</th>
+                        <th data-editable="true">Activity</th>
+                        <th style="width: 100px;" data-editable="true">Score</th>
+                    </tr>
+                </thead>
+                <tbody>`;
+            
+            activities.forEach((activity, index) => {
+                const activityId = `${domainId}_${frequency}_${activity.id}`;
+                const savedScore = trackingData.domains[domainId]?.[frequency]?.[activity.id] || 0;
+                let scoreClass = '';
+                
+                if (savedScore === 1) scoreClass = 'positive';
+                else if (savedScore === 0) scoreClass = 'neutral';
+                else if (savedScore === -1) scoreClass = 'negative';
+                
+                tableHTML += `
+                    <tr data-domain="${domainId}" data-frequency="${frequency}" data-index="${index}">
+                        <td class="serial-number">${index + 1}</td>
+                        <td>
+                            <span class="activity-name" data-editable="true" data-domain="${domainId}" data-frequency="${frequency}" data-index="${index}" data-field="name">${activity.name}</span>
+                            <span class="activity-standard" data-editable="true" data-domain="${domainId}" data-frequency="${frequency}" data-index="${index}" data-field="standard">${activity.standard}</span>
+                            <div class="edit-controls" id="editControls_${domainId}_${frequency}_${index}">
+                                <button class="edit-btn" onclick="openEditModal('${domainId}', '${frequency}', ${index})">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="delete-btn" onclick="deleteActivity('${domainId}', '${frequency}', ${index})">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                        <td>
+                            <select class="score-select ${scoreClass}" data-activity="${activityId}" onchange="updateScore('${activityId}', this.value)">
+                                <option value="-1" ${savedScore === -1 ? 'selected' : ''}>-1</option>
+                                <option value="0" ${savedScore === 0 ? 'selected' : ''}>0</option>
+                                <option value="1" ${savedScore === 1 ? 'selected' : ''}>+1</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += '</tbody></table>';
+            return tableHTML;
+        }
+        
+        function initializePlans() {
+            if (!trackingData.plans || trackingData.plans.length === 0) {
+                trackingData.plans = [...defaultPlans];
+            }
+            
+            renderPlansTable();
+        }
+        
+        function renderPlansTable() {
+            const plansTableBody = document.getElementById('plansTableBody');
+            plansTableBody.innerHTML = '';
+            
+            trackingData.plans.forEach((plan, index) => {
+                const row = document.createElement('tr');
+                row.setAttribute('data-index', index);
+                
+                const domain = domains.find(d => d.id === plan.domain) || domains[0];
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="plan-cell" data-editable="true" data-field="plan" data-index="${index}">${plan.plan}</div>
+                        <input type="text" class="plan-input d-none" data-index="${index}" value="${plan.plan}">
+                    </td>
+                    <td>
+                        <div class="performance-cell" data-editable="true" data-field="performance" data-index="${index}">${plan.performance}</div>
+                        <input type="text" class="performance-input d-none" data-index="${index}" value="${plan.performance}">
+                    </td>
+                    <td>
+                        <div class="activities-cell" data-editable="true" data-field="activities" data-index="${index}">${plan.activities}</div>
+                        <input type="text" class="activities-input d-none" data-index="${index}" value="${plan.activities}">
+                    </td>
+                    <td>
+                        <div class="status-cell" data-editable="true" data-field="status" data-index="${index}" style="color: ${getStatusColor(plan.status)}; font-weight: 500;">${plan.status}</div>
+                        <input type="text" class="status-input d-none" data-index="${index}" value="${plan.status}">
+                    </td>
+                    <td>
+                        <div class="progress-cell" data-editable="true" data-field="progress" data-index="${index}" style="font-weight: bold; color: ${getProgressColor(plan.progress)};">${plan.progress}</div>
+                        <input type="text" class="progress-input d-none" data-index="${index}" value="${plan.progress}">
+                    </td>
+                `;
+                
+                plansTableBody.appendChild(row);
+            });
+            
+            document.querySelectorAll('.plan-cell, .performance-cell, .activities-cell, .status-cell, .progress-cell').forEach(cell => {
+                cell.addEventListener('click', function() {
+                    if (isEditMode) {
+                        const input = this.nextElementSibling;
+                        this.classList.add('d-none');
+                        input.classList.remove('d-none');
+                        input.focus();
+                        input.select();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.plan-input, .performance-input, .activities-input, .status-input, .progress-input').forEach(input => {
+                input.addEventListener('blur', function() {
+                    savePlanField(this);
+                });
+                
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        savePlanField(this);
+                    }
+                });
+            });
+        }
+        
+        function initializeCharts() {
+            Chart.defaults.font.family = "'Times New Roman', Times, serif";
+            Chart.defaults.color = '#b8c2d9';
+            
+            const dailyCtx = document.getElementById('dailyChart').getContext('2d');
+            dailyChart = new Chart(dailyCtx, {
+                type: 'line',
+                data: {
+                    labels: ['6 AM', '9 AM', '12 PM', '3 PM', '6 PM', '9 PM'],
+                    datasets: [{
+                        label: 'Performance Score',
+                        data: [0.1, 0.4, 0.7, 0.5, 0.3, 0.2],
+                        borderColor: '#D4AF37',
+                        backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif",
+                                    size: 12
+                                }
+                            }
+                        },
+                        title: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1,
+                            grid: {
+                                color: 'rgba(212, 175, 55, 0.1)'
+                            },
+                            ticks: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif"
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(212, 175, 55, 0.1)'
+                            },
+                            ticks: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif"
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            const weeklyCtx = document.getElementById('weeklyChart').getContext('2d');
+            weeklyChart = new Chart(weeklyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Daily Average',
+                        data: [0.15, 0.10, 0.20, 0.18, 0.22, 0.17, 0.17],
+                        backgroundColor: domains.map(d => d.color + '80'),
+                        borderColor: domains.map(d => d.color),
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif",
+                                    size: 12
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1,
+                            grid: {
+                                color: 'rgba(212, 175, 55, 0.1)'
+                            },
+                            ticks: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif"
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(212, 175, 55, 0.1)'
+                            },
+                            ticks: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif"
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            const monthlyCtx = document.getElementById('monthlyChart').getContext('2d');
+            monthlyChart = new Chart(monthlyCtx, {
+                type: 'radar',
+                data: {
+                    labels: domains.map(d => d.shortName),
+                    datasets: [{
+                        label: 'Domain Performance',
+                        data: domains.map(d => d.score),
+                        backgroundColor: 'rgba(212, 175, 55, 0.2)',
+                        borderColor: '#D4AF37',
+                        pointBackgroundColor: domains.map(d => d.color),
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 1,
+                            ticks: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif"
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif",
+                                    size: 12
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            const yearlyCtx = document.getElementById('yearlyChart').getContext('2d');
+            yearlyChart = new Chart(yearlyCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: domains.map(domain => ({
+                        label: domain.shortName,
+                        data: Array(12).fill().map(() => domain.score + (Math.random() * 0.3 - 0.15)),
+                        borderColor: domain.color,
+                        backgroundColor: domain.color + '20',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: false
+                    }))
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif",
+                                    size: 11
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1,
+                            grid: {
+                                color: 'rgba(212, 175, 55, 0.1)'
+                            },
+                            ticks: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif"
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                color: 'rgba(212, 175, 55, 0.1)'
+                            },
+                            ticks: {
+                                font: {
+                                    family: "'Times New Roman', Times, serif"
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            showCharts('daily');
+        }
+        
+        function showCharts(period) {
+            currentTimePeriod = period;
+            
+            document.querySelectorAll('.time-filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.period === period) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            const allCharts = ['dailyChartCard', 'weeklyChartCard', 'monthlyChartCard', 'yearlyChartCard'];
+            allCharts.forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+            
+            switch(period) {
+                case 'daily':
+                    document.getElementById('dailyChartCard').style.display = 'block';
+                    break;
+                case 'weekly':
+                    document.getElementById('weeklyChartCard').style.display = 'block';
+                    break;
+                case 'monthly':
+                    document.getElementById('monthlyChartCard').style.display = 'block';
+                    break;
+                case 'yearly':
+                    document.getElementById('yearlyChartCard').style.display = 'block';
+                    break;
+            }
+        }
+        
+        function updateCharts() {
+            const todayData = Array(6).fill().map(() => {
+                const base = parseFloat(document.getElementById('overallScoreDisplay').textContent);
+                return base + (Math.random() * 0.2 - 0.1);
+            });
+            
+            dailyChart.data.datasets[0].data = todayData;
+            dailyChart.update();
+            
+            weeklyChart.data.datasets[0].data = domains.map(d => d.score);
+            weeklyChart.update();
+            
+            monthlyChart.data.datasets[0].data = domains.map(d => d.score);
+            monthlyChart.update();
+            
+            domains.forEach((domain, index) => {
+                yearlyChart.data.datasets[index].data = Array(12).fill().map(() => 
+                    domain.score + (Math.random() * 0.3 - 0.15)
+                );
+            });
+            yearlyChart.update();
+        }
+        
+        function updatePerformanceVisualization() {
+            const vizContainer = document.getElementById('performanceViz');
+            vizContainer.innerHTML = '';
+            
+            domains.forEach(domain => {
+                const vizItem = document.createElement('div');
+                vizItem.className = 'viz-item';
+                
+                const progressPercent = Math.max(0, (domain.score + 1) * 50);
+                
+                vizItem.innerHTML = `
+                    <div class="viz-label">${domain.shortName}</div>
+                    <div class="viz-value">${domain.score}</div>
+                    <div class="viz-progress">
+                        <div class="viz-progress-fill" style="width: ${progressPercent}%"></div>
+                    </div>
+                `;
+                
+                vizContainer.appendChild(vizItem);
+            });
+        }
+        
+        function savePlanField(input) {
+            const index = parseInt(input.getAttribute('data-index'));
+            const field = input.previousElementSibling.getAttribute('data-field');
+            const value = input.value.trim();
+            
+            if (trackingData.plans[index]) {
+                trackingData.plans[index][field] = value;
+                
+                if (field === 'performance') {
+                    updatePlanProgress(index);
+                }
+                
+                const cell = input.previousElementSibling;
+                cell.textContent = value;
+                
+                if (field === 'status') {
+                    cell.style.color = getStatusColor(value);
+                } else if (field === 'progress') {
+                    cell.style.color = getProgressColor(value);
+                }
+                
+                cell.classList.remove('d-none');
+                input.classList.add('d-none');
+                
+                saveData();
+            }
+        }
+        
+        function updatePlanProgress(index) {
+            if (!trackingData.plans[index]) return;
+            
+            const plan = trackingData.plans[index];
+            const performance = plan.performance.toLowerCase();
+            
+            let progress = "50%";
+            let status = "In Progress";
+            
+            if (performance.includes('complete') || performance.includes('done') || performance.includes('100%')) {
+                progress = "100%";
+                status = "Completed";
+            } else if (performance.includes('good') || performance.includes('excellent') || performance.includes('85')) {
+                progress = "85%";
+                status = "Good Progress";
+            } else if (performance.includes('progress') || performance.includes('continue')) {
+                progress = "65%";
+                status = "In Progress";
+            } else if (performance.includes('start') || performance.includes('begin')) {
+                progress = "25%";
+                status = "Started";
+            }
+            
+            plan.progress = progress;
+            plan.status = status;
+            
+            const row = document.querySelector(`tr[data-index="${index}"]`);
+            if (row) {
+                const statusCell = row.querySelector('.status-cell');
+                const progressCell = row.querySelector('.progress-cell');
+                
+                if (statusCell) {
+                    statusCell.textContent = status;
+                    statusCell.style.color = getStatusColor(status);
+                }
+                
+                if (progressCell) {
+                    progressCell.textContent = progress;
+                    progressCell.style.color = getProgressColor(progress);
+                }
+            }
+        }
+        
+        function getStatusColor(status) {
+            switch(status.toLowerCase()) {
+                case 'completed': return '#10B981';
+                case 'good progress': return '#3B82F6';
+                case 'in progress': return '#F59E0B';
+                case 'started': return '#8B5CF6';
+                case 'needs attention': return '#EF4444';
+                default: return '#6B7280';
+            }
+        }
+        
+        function getProgressColor(progress) {
+            const percent = parseInt(progress);
+            if (percent >= 90) return '#10B981';
+            if (percent >= 70) return '#3B82F6';
+            if (percent >= 50) return '#F59E0B';
+            return '#EF4444';
+        }
+        
+        // Global functions for activity management
+        window.openEditModal = function(domainId, frequency, index) {
+            const domain = domains.find(d => d.id === domainId);
+            if (!domain || !domain.activities[frequency] || !domain.activities[frequency][index]) return;
+            
+            currentEditActivity = domain.activities[frequency][index];
+            currentEditDomain = domainId;
+            currentEditFrequency = frequency;
+            currentEditActivityIndex = index;
+            
+            document.getElementById('editActivityName').value = currentEditActivity.name;
+            document.getElementById('editActivityStandard').value = currentEditActivity.standard;
+            document.getElementById('modalTitle').textContent = `Edit Activity`;
+            
+            document.getElementById('editModal').style.display = 'flex';
+        };
+        
+        window.deleteActivity = function(domainId, frequency, index) {
+            if (confirm('Are you sure you want to delete this activity?')) {
+                const domain = domains.find(d => d.id === domainId);
+                if (domain && domain.activities[frequency]) {
+                    domain.activities[frequency].splice(index, 1);
+                    saveData();
+                    createDomainSections();
+                    updateAnalytics();
+                    showNotification('Activity deleted!');
+                }
+            }
+        };
+        
+        window.updateScore = function(activityId, score) {
+            const parts = activityId.split('_');
+            const domainId = parts[0];
+            const frequency = parts[1];
+            const activity = parts.slice(2).join('_');
+            
+            if (!trackingData.domains[domainId]) trackingData.domains[domainId] = {};
+            if (!trackingData.domains[domainId][frequency]) trackingData.domains[domainId][frequency] = {};
+            
+            trackingData.domains[domainId][frequency][activity] = parseInt(score);
+            
+            updateDomainScore(domainId);
+            
+            saveData();
+            updateAnalytics();
+            updatePerformanceVisualization();
+            
+            const select = document.querySelector(`select[data-activity="${activityId}"]`);
+            if (select) {
+                select.className = 'score-select';
+                if (score == 1) select.classList.add('positive');
+                else if (score == 0) select.classList.add('neutral');
+                else if (score == -1) select.classList.add('negative');
+            }
+        };
+        
+        function updateDomainScore(domainId) {
+            const domain = domains.find(d => d.id === domainId);
+            if (!domain) return;
+            
+            let totalScore = 0;
+            let count = 0;
+            
+            ['daily', 'weekly'].forEach(freq => {
+                if (domain.activities[freq]) {
+                    domain.activities[freq].forEach(activity => {
+                        const score = trackingData.domains[domainId]?.[freq]?.[activity.id] || 0;
+                        totalScore += score;
+                        count++;
+                    });
+                }
+            });
+            
+            if (count > 0) {
+                domain.score = parseFloat((totalScore / count).toFixed(2));
+                
+                const scoreElement = document.querySelector(`#${domainId}Section .domain-score`);
+                if (scoreElement) {
+                    scoreElement.textContent = `Score: ${domain.score}`;
+                }
+            }
+        }
+        
+        function setupEventListeners() {
+            document.getElementById('domainMenuBtn').addEventListener('click', function() {
+                document.getElementById('domainDropdown').classList.toggle('active');
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('#domainMenuBtn') && !e.target.closest('#domainDropdown')) {
+                    document.getElementById('domainDropdown').classList.remove('active');
+                }
+            });
+            
+            document.getElementById('editModeToggle').addEventListener('click', function() {
+                isEditMode = !isEditMode;
+                this.classList.toggle('active', isEditMode);
+                
+                document.querySelectorAll('.edit-controls').forEach(controls => {
+                    controls.style.display = isEditMode ? 'block' : 'none';
+                });
+                
+                document.querySelectorAll('[data-editable="true"]').forEach(element => {
+                    if (isEditMode) {
+                        element.classList.add('editable');
+                        element.style.cursor = 'pointer';
+                    } else {
+                        element.classList.remove('editable');
+                        element.style.cursor = '';
+                    }
+                });
+                
+                if (!isEditMode) {
+                    saveData();
+                    showNotification('All changes saved!');
+                }
+            });
+            
+            document.querySelectorAll('.nav-btn[data-section]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const section = this.getAttribute('data-section');
+                    
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    if (section === 'tracker') {
+                        showDomainSection(domains[0].id);
+                    } else if (section === 'analytics') {
+                        showAnalyticsSection();
+                    } else if (section === 'diamond') {
+                        showDiamondSection();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.time-filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const period = this.dataset.period;
+                    showCharts(period);
+                });
+            });
+            
+            document.getElementById('generatePlanBtn').addEventListener('click', generateDailyPlan);
+            document.getElementById('summaryBtn').addEventListener('click', generateSummaryReport);
+            document.getElementById('generateDataBtn').addEventListener('click', generateDomainData);
+            
+            document.getElementById('cancelEdit').addEventListener('click', closeEditModal);
+            document.getElementById('saveEdit').addEventListener('click', saveActivityEdit);
+            
+            document.getElementById('closePlan').addEventListener('click', () => {
+                document.getElementById('planModal').style.display = 'none';
+            });
+            
+            document.getElementById('printPlan').addEventListener('click', () => {
+                window.print();
+            });
+            
+            document.getElementById('closeData').addEventListener('click', () => {
+                document.getElementById('dataModal').style.display = 'none';
+            });
+            
+            document.getElementById('saveReport').addEventListener('click', () => {
+                const dataContent = document.getElementById('dataContent').innerHTML;
+                const blob = new Blob([dataContent], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Domain_Report_${new Date().toISOString().split('T')[0]}.html`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showNotification('Report saved!');
+            });
+            
+            document.getElementById('closeSummary').addEventListener('click', () => {
+                document.getElementById('summaryModal').style.display = 'none';
+            });
+            
+            document.getElementById('printSummary').addEventListener('click', () => {
+                window.print();
+            });
+            
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                    }
+                });
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (!isEditMode) return;
+                
+                const editableElement = e.target.closest('[data-editable="true"]');
+                if (editableElement && !editableElement.classList.contains('d-none')) {
+                    startEditing(editableElement);
+                }
+            });
+        }
+        
+        function startEditing(element) {
+            currentlyEditingElement = element;
+            originalContent = element.innerHTML;
+            
+            element.innerHTML = '';
+            
+            if (element.classList.contains('detail-content') && element.getAttribute('data-field') === 'detailedStrategy') {
+                const textarea = document.createElement('textarea');
+                textarea.className = 'editable-textarea';
+                textarea.value = originalContent;
+                textarea.style.width = '100%';
+                textarea.style.minHeight = '150px';
+                element.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                
+                textarea.addEventListener('blur', function() {
+                    finishEditing(textarea.value);
+                });
+                
+                textarea.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' && e.ctrlKey) {
+                        finishEditing(textarea.value);
+                    }
+                    if (e.key === 'Escape') {
+                        cancelEditing();
+                    }
+                });
+            } else {
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.className = 'editable-input';
+                input.value = element.textContent || originalContent;
+                element.appendChild(input);
+                input.focus();
+                input.select();
+                
+                input.addEventListener('blur', function() {
+                    finishEditing(input.value);
+                });
+                
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        finishEditing(input.value);
+                    }
+                    if (e.key === 'Escape') {
+                        cancelEditing();
+                    }
+                });
+            }
+        }
+        
+        function finishEditing(newValue) {
+            if (!currentlyEditingElement) return;
+            
+            currentlyEditingElement.innerHTML = newValue;
+            
+            const domainId = currentlyEditingElement.getAttribute('data-domain');
+            const field = currentlyEditingElement.getAttribute('data-field');
+            const frequency = currentlyEditingElement.getAttribute('data-frequency');
+            const index = currentlyEditingElement.getAttribute('data-index');
+            
+            if (domainId && field) {
+                const domain = domains.find(d => d.id === domainId);
+                if (domain) {
+                    if (frequency && index !== null) {
+                        if (domain.activities[frequency] && domain.activities[frequency][index]) {
+                            domain.activities[frequency][index][field] = newValue;
+                        }
+                    } else {
+                        if (field === 'keyMetrics') {
+                            domain[field] = newValue.split(',').map(item => item.trim());
+                        } else {
+                            domain[field] = newValue;
+                        }
+                    }
+                    
+                    saveData();
+                    
+                    if (field === 'shortName') {
+                        createDomainDropdown();
+                    }
+                    
+                    if (field === 'name' || field === 'shortName') {
+                        updateCharts();
+                        updatePerformanceVisualization();
+                    }
+                }
+            }
+            
+            if (currentlyEditingElement.id === 'appTitle') {
+                saveData();
+            }
+            
+            currentlyEditingElement = null;
+            originalContent = null;
+        }
+        
+        function cancelEditing() {
+            if (!currentlyEditingElement) return;
+            
+            currentlyEditingElement.innerHTML = originalContent;
+            currentlyEditingElement = null;
+            originalContent = null;
+        }
+        
+        function showDomainSection(domainId) {
+            document.querySelectorAll('.domain-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('diamondSection').classList.remove('active');
+            document.getElementById('analyticsSection').classList.remove('active');
+            
+            const section = document.getElementById(`${domainId}Section`);
+            if (section) {
+                section.classList.add('active');
+            }
+            
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.nav-btn[data-section="tracker"]').classList.add('active');
+        }
+        
+        function showDiamondSection() {
+            document.querySelectorAll('.domain-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('analyticsSection').classList.remove('active');
+            document.getElementById('diamondSection').classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.nav-btn[data-section="diamond"]').classList.add('active');
+        }
+        
+        function showAnalyticsSection() {
+            document.querySelectorAll('.domain-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('diamondSection').classList.remove('active');
+            document.getElementById('analyticsSection').classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector('.nav-btn[data-section="analytics"]').classList.add('active');
+            
+            loadNotesForToday();
+        }
+        
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+            currentEditActivity = null;
+            currentEditDomain = null;
+            currentEditFrequency = null;
+            currentEditActivityIndex = null;
+        }
+        
+        function saveActivityEdit() {
+            if (currentEditActivity && currentEditDomain && currentEditFrequency !== null && currentEditActivityIndex !== null) {
+                const domain = domains.find(d => d.id === currentEditDomain);
+                if (domain && domain.activities[currentEditFrequency]) {
+                    domain.activities[currentEditFrequency][currentEditActivityIndex].name = 
+                        document.getElementById('editActivityName').value;
+                    domain.activities[currentEditFrequency][currentEditActivityIndex].standard = 
+                        document.getElementById('editActivityStandard').value;
+                    
+                    saveData();
+                    createDomainSections();
+                    updateAnalytics();
+                    showNotification('Activity updated!');
+                }
+            }
+            closeEditModal();
+        }
+        
+        function updateAnalytics() {
+            let totalScore = 0;
+            let activeDomains = 0;
+            
+            domains.forEach(domain => {
+                updateDomainScore(domain.id);
+                if (domain.score !== undefined) {
+                    totalScore += domain.score;
+                    activeDomains++;
+                }
+            });
+            
+            const overallScore = activeDomains > 0 ? (totalScore / activeDomains).toFixed(2) : "0.00";
+            
+            document.getElementById('overallScoreDisplay').textContent = overallScore;
+            document.getElementById('todayScore').textContent = overallScore;
+            
+            const weekAverage = (parseFloat(overallScore) + 0.05).toFixed(2);
+            document.getElementById('weekAverage').textContent = weekAverage;
+            
+            let bestDomain = domains[0];
+            let worstDomain = domains[0];
+            
+            domains.forEach(domain => {
+                if (domain.score > bestDomain.score) bestDomain = domain;
+                if (domain.score < worstDomain.score) worstDomain = domain;
+            });
+            
+            document.getElementById('bestDomain').textContent = bestDomain.shortName;
+            document.getElementById('improvementDomain').textContent = worstDomain.shortName;
+            
+            updateCharts();
+            updatePerformanceVisualization();
+        }
+        
+        function generateDailyPlan() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            let planHTML = `
+                <h4 style="color: var(--gold); margin-bottom: 20px; text-align: center;">Daily Plan - ${dateStr}</h4>
+                <div style="background: var(--bg-input); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> 
+                        This comprehensive daily plan integrates activities from all 6 domains for optimal performance.
+                    </p>
+                </div>
+            `;
+            
+            domains.forEach(domain => {
+                const dailyActivities = domain.activities.daily || [];
+                if (dailyActivities.length > 0) {
+                    planHTML += `
+                        <div style="margin-bottom: 20px; padding: 15px; background: ${domain.color}10; border-radius: 8px; border-left: 4px solid ${domain.color};">
+                            <h5 style="color: ${domain.color}; margin-bottom: 10px;">
+                                <i class="${domain.icon}"></i> ${domain.name}
+                                <span style="font-size: 0.8rem; color: var(--text-secondary);">(Current Score: ${domain.score})</span>
+                            </h5>
+                    `;
+                    
+                    dailyActivities.slice(0, 3).forEach((activity, index) => {
+                        planHTML += `
+                            <div style="margin-bottom: 10px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 4px;">
+                                <div style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">${index + 1}. ${activity.name}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;">${activity.standard.substring(0, 80)}...</div>
+                            </div>
+                        `;
+                    });
+                    
+                    planHTML += `</div>`;
+                }
+            });
+            
+            planHTML += `
+                <div style="margin-top: 30px; background: var(--bg-card); padding: 20px; border-radius: 8px; border: 1px solid var(--gold);">
+                    <h5 style="color: var(--gold); margin-bottom: 15px; text-align: center;">
+                        <i class="fas fa-clock"></i> Detailed Daily Schedule
+                    </h5>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding: 10px; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                            <span style="font-weight: 600;">05:30 - 07:30</span>
+                            <span>Religious & Health Foundation</span>
+                            <span style="color: var(--gold); font-size: 0.8rem;">${domains[0].score >= 0 ? '✓ Priority' : '⚠ Needs Focus'}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding: 10px; background: rgba(30, 58, 138, 0.1); border-radius: 4px;">
+                            <span style="font-weight: 600;">09:00 - 11:00</span>
+                            <span>Wisdom & Technical Mastery</span>
+                            <span style="color: var(--gold); font-size: 0.8rem;">${domains[1].score >= 0.5 ? '✓ Strength' : '⚠ Development'}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding: 10px; background: rgba(46, 139, 87, 0.1); border-radius: 4px;">
+                            <span style="font-weight: 600;">14:00 - 15:30</span>
+                            <span>Financial & Communication Skills</span>
+                            <span style="color: var(--gold); font-size: 0.8rem;">${domains[2].score >= 0.3 && domains[3].score >= 0.2 ? '✓ Balanced' : '⚠ Needs Work'}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding: 10px; background: rgba(234, 88, 12, 0.1); border-radius: 4px;">
+                            <span style="font-weight: 600;">17:00 - 18:30</span>
+                            <span>Leadership & Digital Presence</span>
+                            <span style="color: var(--gold); font-size: 0.8rem;">${domains[4].score >= 0 || domains[5].score >= 0.1 ? '✓ Opportunity' : '⚠ Critical Focus'}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 10px; padding: 10px; background: rgba(124, 45, 18, 0.1); border-radius: 4px;">
+                            <span style="font-weight: 600;">19:00 - 20:00</span>
+                            <span>Evening Review & Planning</span>
+                            <span style="color: var(--gold); font-size: 0.8rem;">Essential</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 20px; background: var(--bg-input); padding: 15px; border-radius: 8px; text-align: center;">
+                    <p style="color: var(--text-secondary); font-size: 0.8rem;">
+                        <i class="fas fa-lightbulb"></i> 
+                        Tip: Focus on domains with lower scores today. Total estimated completion time: 7.5 hours
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('planContent').innerHTML = planHTML;
+            document.getElementById('planModal').style.display = 'flex';
+        }
+        
+        function generateDomainData() {
+            let dataHTML = `
+                <h4 style="color: var(--gold); margin-bottom: 20px; text-align: center;">Comprehensive Domain Performance Report</h4>
+                <div style="background: var(--bg-input); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                        <i class="fas fa-chart-line"></i> 
+                        Generated on ${new Date().toLocaleDateString()} - Overall Score: ${document.getElementById('overallScoreDisplay').textContent}
+                    </p>
+                </div>
+            `;
+            
+            domains.forEach(domain => {
+                dataHTML += `
+                    <div style="margin-bottom: 30px; padding: 20px; background: var(--bg-card-light); border-radius: 8px; border-left: 4px solid ${domain.color};">
+                        <h5 style="color: ${domain.color}; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+                            <span><i class="${domain.icon}"></i> ${domain.name}</span>
+                            <span style="font-size: 0.9rem; background: ${domain.color}20; padding: 2px 8px; border-radius: 12px;">Score: ${domain.score}</span>
+                        </h5>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 10px;">
+                                <strong>Core Description:</strong> ${domain.description}
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-size: 0.85rem; color: var(--text-primary); margin-bottom: 10px;">
+                                <strong>Core Principles:</strong>
+                            </div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary); padding-left: 15px;">
+                                ${domain.corePrinciples}
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-size: 0.85rem; color: var(--text-primary); margin-bottom: 10px;">
+                                <strong>Detailed Strategy:</strong>
+                            </div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary); white-space: pre-line; padding-left: 15px; background: rgba(0,0,0,0.2); padding: 15px; border-radius: 4px;">
+                                ${domain.detailedStrategy}
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <div style="font-size: 0.85rem; color: var(--text-primary); margin-bottom: 10px;">
+                                <strong>Path to Influence:</strong>
+                            </div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary); padding-left: 15px;">
+                                ${domain.influencePath}
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 15px;">
+                            <div style="font-size: 0.85rem; color: var(--text-primary); margin-bottom: 10px;">
+                                <strong>Key Activities Summary:</strong>
+                            </div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                `;
+                
+                ['daily', 'weekly'].forEach(freq => {
+                    if (domain.activities[freq] && domain.activities[freq].length > 0) {
+                        dataHTML += `<div style="margin-bottom: 10px;"><strong>${freq === 'daily' ? 'Daily Activities' : 'Weekly Activities'}:</strong>`;
+                        domain.activities[freq].forEach((activity, index) => {
+                            if (index < 3) {
+                                dataHTML += `<div style="margin-left: 15px; margin-top: 2px;">• ${activity.name}</div>`;
+                            }
+                        });
+                        dataHTML += `</div>`;
+                    }
+                });
+                
+                dataHTML += `
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            dataHTML += `
+                <div style="background: linear-gradient(135deg, var(--bg-card), var(--bg-card-light)); padding: 20px; border-radius: 8px; border: 1px solid var(--gold);">
+                    <h5 style="color: var(--gold); margin-bottom: 15px; text-align: center;">
+                        <i class="fas fa-star"></i> Comprehensive Performance Summary
+                    </h5>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;">
+                        <div style="text-align: center; padding: 15px; background: var(--bg-input); border-radius: 8px;">
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Overall Score</div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: var(--gold);">${document.getElementById('overallScoreDisplay').textContent}</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: var(--bg-input); border-radius: 8px;">
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Best Domain</div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: #10B981;">${document.getElementById('bestDomain').textContent}</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: var(--bg-input); border-radius: 8px;">
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Needs Improvement</div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: #EF4444;">${document.getElementById('improvementDomain').textContent}</div>
+                        </div>
+                        <div style="text-align: center; padding: 15px; background: var(--bg-input); border-radius: 8px;">
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Progress Trend</div>
+                            <div style="font-size: 1.2rem; font-weight: bold; color: #3B82F6;">+5.2%</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; text-align: center;">
+                        <div style="font-size: 0.8rem; color: var(--text-secondary);">
+                            <i class="fas fa-info-circle"></i> 
+                            Report includes ${domains.length} domains with ${domains.reduce((acc, d) => acc + (d.activities.daily?.length || 0) + (d.activities.weekly?.length || 0), 0)} tracked activities
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('dataContent').innerHTML = dataHTML;
+            document.getElementById('dataModal').style.display = 'flex';
+        }
+        
+        function generateSummaryReport() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('en-US', { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            let totalActivities = 0;
+            let completedActivities = 0;
+            let failedActivities = 0;
+            let neutralActivities = 0;
+            
+            domains.forEach(domain => {
+                ['daily', 'weekly'].forEach(freq => {
+                    if (domain.activities[freq]) {
+                        domain.activities[freq].forEach(activity => {
+                            const score = trackingData.domains[domain.id]?.[freq]?.[activity.id] || 0;
+                            totalActivities++;
+                            
+                            if (score === 1) completedActivities++;
+                            else if (score === -1) failedActivities++;
+                            else neutralActivities++;
+                        });
+                    }
+                });
+            });
+            
+            const successRate = totalActivities > 0 ? ((completedActivities / totalActivities) * 100).toFixed(1) : 0;
+            const failureRate = totalActivities > 0 ? ((failedActivities / totalActivities) * 100).toFixed(1) : 0;
+            const neutralRate = totalActivities > 0 ? ((neutralActivities / totalActivities) * 100).toFixed(1) : 0;
+            
+            let summaryHTML = `
+                <h4 style="color: var(--gold); margin-bottom: 20px; text-align: center;">Performance Summary Report</h4>
+                <div style="background: var(--bg-input); padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; text-align: center;">
+                        <i class="fas fa-calendar-alt"></i> 
+                        Generated on ${dateStr} - Comprehensive Success & Failure Analysis
+                    </p>
+                </div>
+                
+                <!-- Overview Stats -->
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 30px;">
+                    <div style="text-align: center; padding: 15px; background: var(--positive); border-radius: 8px; border: 1px solid var(--positive-border);">
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Success Rate</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #10B981;">${successRate}%</div>
+                        <div style="font-size: 0.7rem; color: var(--text-secondary);">${completedActivities} activities</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: var(--negative); border-radius: 8px; border: 1px solid var(--negative-border);">
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Failure Rate</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #EF4444;">${failureRate}%</div>
+                        <div style="font-size: 0.7rem; color: var(--text-secondary);">${failedActivities} activities</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: var(--neutral); border-radius: 8px; border: 1px solid var(--neutral-border);">
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Neutral</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: #F59E0B;">${neutralRate}%</div>
+                        <div style="font-size: 0.7rem; color: var(--text-secondary);">${neutralActivities} activities</div>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: var(--bg-card-light); border-radius: 8px; border: 1px solid var(--gold);">
+                        <div style="font-size: 0.75rem; color: var(--text-secondary);">Total Activities</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--gold);">${totalActivities}</div>
+                        <div style="font-size: 0.7rem; color: var(--text-secondary);">Tracked</div>
+                    </div>
+                </div>
+            `;
+            
+            summaryHTML += `
+                <div style="background: linear-gradient(135deg, var(--bg-card), var(--bg-card-light)); padding: 20px; border-radius: 8px; border: 1px solid var(--gold);">
+                    <h5 style="color: var(--gold); margin-bottom: 15px; text-align: center;">
+                        <i class="fas fa-lightbulb"></i> Recommendations & Action Items
+                    </h5>
+                    <div style="font-size: 0.85rem; color: var(--text-secondary);">
+                        <div style="margin-bottom: 10px; padding: 10px; background: rgba(16, 185, 129, 0.1); border-radius: 4px;">
+                            <strong style="color: #10B981;">Immediate Focus:</strong> Address ${failedActivities > 0 ? failedActivities : 'no'} failed daily activities
+                        </div>
+                        <div style="margin-bottom: 10px; padding: 10px; background: rgba(59, 130, 246, 0.1); border-radius: 4px;">
+                            <strong style="color: #3B82F6;">Weekly Priority:</strong> Complete ${failedActivities} pending weekly activities
+                        </div>
+                        <div style="padding: 10px; background: rgba(212, 175, 55, 0.1); border-radius: 4px;">
+                            <strong style="color: var(--gold);">Monthly Goal:</strong> Achieve 80% success rate across all domains
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('summaryContent').innerHTML = summaryHTML;
+            document.getElementById('summaryModal').style.display = 'flex';
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 60px;
+                right: 10px;
+                background: linear-gradient(135deg, var(--accent-green), #1B5E3E);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+                z-index: 1001;
+                animation: slideInRight 0.3s ease;
+                max-width: 280px;
+                font-size: 0.9rem;
+                border-left: 4px solid var(--gold);
+            `;
+            
+            notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+            
+            if (!document.getElementById('notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOutRight {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+        
+        function initializeNotes() {
+            const notesDateElement = document.getElementById('notesDate');
+            const today = new Date();
+            const dateString = today.toISOString().split('T')[0];
+            const formattedDate = today.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            
+            notesDateElement.textContent = formattedDate;
+            
+            loadNotesForToday();
+            
+            const dailyNotes = document.getElementById('dailyNotes');
+            const saveNotesBtn = document.getElementById('saveNotesBtn');
+            const clearNotesBtn = document.getElementById('clearNotesBtn');
+            const exportNotesBtn = document.getElementById('exportNotesBtn');
+            
+            dailyNotes.addEventListener('input', function() {
+                clearTimeout(notesSaveTimeout);
+                notesSaveTimeout = setTimeout(saveCurrentNotes, 1000);
+            });
+            
+            saveNotesBtn.addEventListener('click', saveCurrentNotes);
+            
+            clearNotesBtn.addEventListener('click', function() {
+                if (confirm('Clear all notes for today?')) {
+                    dailyNotes.value = '';
+                    saveCurrentNotes();
+                    showNotification('Notes cleared!');
+                }
+            });
+            
+            exportNotesBtn.addEventListener('click', function() {
+                const notesContent = dailyNotes.value;
+                if (!notesContent.trim()) {
+                    alert('No notes to export');
+                    return;
+                }
+                
+                const blob = new Blob([notesContent], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Notes_${dateString}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showNotification('Notes exported!');
+            });
+        }
+        
+        function loadNotesForToday() {
+            const today = new Date();
+            const dateString = today.toISOString().split('T')[0];
+            
+            if (trackingData.notes && trackingData.notes[dateString]) {
+                document.getElementById('dailyNotes').value = trackingData.notes[dateString];
+            } else {
+                document.getElementById('dailyNotes').value = '';
+            }
+        }
+        
+        function saveCurrentNotes() {
+            const today = new Date();
+            const dateString = today.toISOString().split('T')[0];
+            const notesContent = document.getElementById('dailyNotes').value;
+            
+            if (!trackingData.notes) {
+                trackingData.notes = {};
+            }
+            
+            trackingData.notes[dateString] = notesContent;
+            saveData();
+            showNotification('Notes saved!');
+        }
+    </script>
+</body>
+</html>
